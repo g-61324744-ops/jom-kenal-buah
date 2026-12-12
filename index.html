@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4CAF6A">
+<meta name="description" content="Modul latihan bahasa BM, BI dan Español bertema buah-buahan untuk murid 6–7 tahun.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Jom Kenal Buah! — Modul Latihan Bahasa BM · BI · Español</title>
+<style>
+  :root{
+    --bg:#F6F8F4; --kad:#ffffff; --teks:#2E3A2F; --lembut:#6b776c; --garis:#d9e2d6;
+    --hijau:#4CAF6A; --hijau-m:#E3F4E7; --biru:#3D7DD8; --biru-m:#E6F0FC;
+    --kuning:#F5B935; --kuning-m:#FFF5DC; --merah-m:#FDECEC; --el:#2f6fd6; --la:#d14f8b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--teks);
+    font-family:"Nunito","Baloo 2","Trebuchet MS",system-ui,sans-serif;font-size:20px;line-height:1.4}
+  .bungkus{max-width:820px;margin:0 auto;padding:16px 16px 48px}
+  header{display:flex;align-items:center;gap:12px;padding:10px 0 14px;border-bottom:3px solid var(--garis);margin-bottom:16px}
+  header .logo{font-size:44px}
+  header h1{font-size:26px;margin:0;line-height:1.1}
+  header p{margin:2px 0 0;font-size:16px;color:var(--lembut)}
+  .skrin{display:none}.skrin.aktif{display:block;animation:muncul .25s ease}
+  @keyframes muncul{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{font-size:26px;margin:4px 0 6px}
+  .arahan{background:var(--kuning-m);border-left:6px solid var(--kuning);border-radius:10px;padding:10px 14px;margin:8px 0 16px;display:flex;gap:10px;align-items:center}
+  .arahan span{flex:1}
+  button{font-family:inherit;color:inherit;cursor:pointer}
+  .btn{border:2px solid var(--garis);background:#fff;border-radius:14px;padding:10px 16px;font-size:20px;font-weight:700;min-height:56px;transition:background .15s,transform .05s}
+  .btn:active{transform:scale(.97)}
+  .btn.utama{background:var(--hijau);border-color:var(--hijau);color:#fff}
+  .btn.kedua{background:var(--biru-m);border-color:var(--biru)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .ikon-btn{width:48px;height:48px;min-height:0;padding:0;border-radius:50%;font-size:22px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .baris-btn{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+  .kecil{font-size:15px;color:var(--lembut)}
+  .amaran{background:var(--merah-m);border-radius:10px;padding:8px 12px;font-size:15px;margin-top:10px;display:none}
+
+  /* Menu unit */
+  .senarai-unit{display:grid;gap:12px}
+  .unit{display:flex;align-items:center;gap:14px;background:var(--kad);border:2px solid var(--garis);border-radius:18px;padding:14px;text-align:left;width:100%}
+  .unit .no{width:52px;height:52px;border-radius:14px;background:var(--hijau-m);display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+  .unit .isi{flex:1}.unit b{font-size:21px;display:block}.unit small{font-size:15px;color:var(--lembut)}
+  .unit .status{font-size:15px;font-weight:700;color:var(--lembut);text-align:right;max-width:38%}
+  .unit.siap{border-color:var(--hijau)}.unit.siap .status{color:var(--hijau)}
+
+  /* Kad kata */
+  .kad{background:var(--kad);border:2px solid var(--garis);border-radius:22px;padding:18px;box-shadow:0 3px 0 var(--garis)}
+  .gambar{font-size:120px;text-align:center;line-height:1.15}
+  .baris-kata{display:flex;align-items:center;gap:10px;padding:10px 6px;border-top:1px dashed var(--garis)}
+  .baris-kata .bendera{font-size:28px;width:40px;text-align:center}
+  .baris-kata .kata{flex:1;font-size:30px;font-weight:800;cursor:pointer}
+  .baris-kata .kata small{display:block;font-size:15px;font-weight:600;color:var(--lembut)}
+  .sk{display:inline-block;padding:0 2px;border-radius:6px;transition:background .2s}
+  .sk.nyala{background:var(--kuning)}
+  .el{color:var(--el)}.la{color:var(--la)}
+  .bar{height:10px;background:var(--garis);border-radius:10px;overflow:hidden;margin:6px 0 14px}
+  .bar i{display:block;height:100%;background:var(--hijau);width:0;transition:width .3s}
+  .nota-es{font-size:15px;background:var(--biru-m);border-radius:10px;padding:6px 10px;margin-top:8px}
+
+  /* Pilihan */
+  .pilih-bahasa{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .pilih-bahasa .btn.aktif,.tab.aktif{background:var(--biru);color:#fff;border-color:var(--biru)}
+  .grid-buah{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+  @media(max-width:560px){.grid-buah{grid-template-columns:repeat(4,1fr)}}
+  .grid-buah button{font-size:34px;border:2px solid var(--garis);background:#fff;border-radius:12px;padding:6px 0;position:relative}
+  .grid-buah button.aktif{border-color:var(--biru);background:var(--biru-m)}
+  .grid-buah button .tick{position:absolute;right:3px;top:0;font-size:14px;color:var(--hijau)}
+  .opsyen{display:grid;gap:10px;margin-top:14px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:560px){.g3.teks{grid-template-columns:1fr}}
+  .op{border:2px solid var(--garis);background:#fff;border-radius:14px;min-height:64px;font-size:26px;font-weight:800;padding:8px}
+  .op.gambar-op{font-size:56px}
+  .op.betul{background:var(--hijau-m);border-color:var(--hijau)}
+  .op.salah{background:#eee;color:#aaa;border-color:#ddd;animation:geleng .35s}
+  .op.tunjuk{border-color:var(--hijau);border-width:4px}
+  @keyframes geleng{25%,75%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+  .maklum{min-height:34px;font-weight:700;margin-top:10px;text-align:center}
+  .maklum.ok{color:var(--hijau)}.maklum.cuba{color:#b7791f}
+  .soalan-teks{text-align:center;font-size:22px;font-weight:700;margin:6px 0}
+  .perkataan-ejaan{text-align:center;font-size:46px;font-weight:800;letter-spacing:4px;margin:6px 0}
+  .perkataan-ejaan .kosong{display:inline-block;min-width:36px;border-bottom:5px solid var(--kuning);color:var(--hijau)}
+  .tab-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+
+  /* Padankan */
+  .lajur3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .lajur3 h3{margin:0 0 6px;font-size:17px;text-align:center}
+  .cip{display:block;width:100%;margin-bottom:8px;border:2px solid var(--garis);background:#fff;border-radius:12px;padding:10px 4px;font-size:20px;font-weight:800;min-height:56px}
+  .cip.pilih{background:var(--kuning-m);border-color:var(--kuning)}
+  .cip.padan{background:var(--hijau-m);border-color:var(--hijau);opacity:.75}
+  .cip.salah{animation:geleng .35s}
+
+  /* Susun ayat */
+  .ayat-contoh{display:grid;gap:8px}
+  .ayat-contoh div{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--garis);border-radius:12px;padding:8px 10px;font-size:24px;font-weight:700}
+  .ayat-contoh div span{flex:1}
+  .slot{min-height:70px;border:3px dashed var(--garis);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:26px;font-weight:800;margin:10px 0}
+  .slot.betul{border-color:var(--hijau);background:var(--hijau-m);border-style:solid}
+  .token{border:2px solid var(--biru);background:var(--biru-m);border-radius:12px;padding:8px 14px;font-size:26px;font-weight:800}
+  .token:disabled{visibility:hidden}
+  .bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+  /* Rakam */
+  .rakam-panel{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .rakam-panel .btn{min-width:150px}
+  .merakam{background:#e53935!important;color:#fff!important;border-color:#e53935!important;animation:denyut 1s infinite}
+  @keyframes denyut{50%{opacity:.6}}
+
+  /* Keputusan */
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;margin:10px 0}
+  th,td{padding:10px;border-bottom:1px solid var(--garis);text-align:left;font-size:18px}
+  th{background:var(--hijau-m)}
+  .semak label{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--garis);border-radius:12px;padding:10px;margin-bottom:8px;font-size:19px}
+  .semak input{width:28px;height:28px}
+
+  header .alat{margin-left:auto;display:flex;gap:8px}
+  .modal{position:fixed;inset:0;background:rgba(30,40,30,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:16px}
+  .modal.buka{display:flex}
+  .panel{background:#fff;border-radius:20px;max-width:640px;width:100%;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .panel h2{display:flex;align-items:center;justify-content:space-between}
+  .panel fieldset{border:2px solid var(--garis);border-radius:14px;margin:12px 0;padding:10px 14px}
+  .panel legend{font-weight:800;padding:0 6px}
+  .panel label.pilihan{display:flex;gap:10px;align-items:center;padding:6px 0;font-weight:700}
+  .panel input[type=radio],.panel input[type=checkbox]{width:22px;height:22px}
+  .medan{display:grid;grid-template-columns:120px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  @media(max-width:520px){.medan{grid-template-columns:1fr auto}.medan>span:first-child{grid-column:1/-1}}
+  .medan select,.medan input[type=text],.medan input[type=password]{font:inherit;font-size:16px;padding:8px;border:2px solid var(--garis);border-radius:10px;width:100%;min-width:0}
+  .medan input[type=range]{width:100%}
+  .btn.kecil-btn{font-size:15px;min-height:40px;padding:6px 10px}
+  .info{font-size:14px;color:var(--lembut);background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0}
+  .info.awas{background:var(--kuning-m)}
+  .sembunyi{display:none!important}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2E3A2F;color:#fff;padding:10px 16px;border-radius:12px;font-size:16px;z-index:60;max-width:90vw;display:none}
+  .toast.tunjuk{display:block;animation:muncul .2s}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bungkus">
+  <header>
+    <div class="logo">🧺</div>
+    <div>
+      <h1>Jom Kenal Buah!</h1>
+      <p>Modul Latihan Bahasa · 🇲🇾 BM · 🇬🇧 BI · 🇪🇸 Español</p>
+    </div>
+    <div class="alat">
+      <button class="btn ikon-btn sembunyi" id="btnPasang" title="Pasang aplikasi">📲</button>
+      <button class="btn ikon-btn" id="btnTetapan" title="Tetapan suara" aria-label="Tetapan suara">⚙️</button>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <section id="menu" class="skrin aktif">
+    <div class="arahan"><span>Pilih satu unit untuk mula. Ikut urutan Unit 1 hingga Penilaian.</span><button class="btn ikon-btn" data-dengar-arahan="Pilih satu unit untuk mula.">🔊</button></div>
+    <div class="senarai-unit" id="senaraiUnit"></div>
+    <div class="amaran" id="amaranSuara"></div>
+    <div class="baris-btn"><span></span><button class="btn" id="btnReset">↺ Mula semula (murid baharu)</button></div>
+  </section>
+
+  <!-- UNIT 1 -->
+  <section id="u1" class="skrin">
+    <h2>Unit 1 · Kenal &amp; Dengar</h2>
+    <div class="arahan"><span>Lihat gambar. Ketik 🔊 untuk dengar. Ketik perkataan untuk lihat suku kata.</span><button class="btn ikon-btn" data-dengar-arahan="Lihat gambar. Ketik butang pembesar suara untuk dengar.">🔊</button></div>
+    <div class="bar"><i id="u1bar"></i></div>
+    <div class="kad" id="u1kad"></div>
+    <div class="baris-btn">
+      <button class="btn" id="u1prev">◀ Sebelum</button>
+      <span class="kecil" id="u1no"></span>
+      <button class="btn utama" id="u1next">Seterusnya ▶</button>
+    </div>
+  </section>
+
+  <!-- UNIT 2 -->
+  <section id="u2" class="skrin">
+    <h2>Unit 2 · Sebut &amp; Rakam</h2>
+    <div class="arahan"><span>Pilih bahasa dan buah. Dengar, rakam suara kamu, kemudian dengar semula.</span><button class="btn ikon-btn" data-dengar-arahan="Pilih bahasa dan buah. Dengar, rakam suara kamu, kemudian dengar semula.">🔊</button></div>
+    <div class="pilih-bahasa" id="u2bahasa"></div>
+    <div class="grid-buah" id="u2buah"></div>
+    <div class="kad" style="text-align:center">
+      <div class="gambar" id="u2gambar"></div>
+      <div style="font-size:36px;font-weight:800" id="u2kata"></div>
+      <div class="kecil" id="u2sk"></div>
+      <div class="rakam-panel">
+        <button class="btn kedua" id="u2model">🔊 Dengar model</button>
+        <button class="btn" id="u2rakam">🎙️ Rakam</button>
+        <button class="btn" id="u2main" disabled>▶ Suara saya</button>
+      </div>
+      <div class="kecil" id="u2info" style="margin-top:8px"></div>
+      <div style="margin-top:14px"><button class="btn utama" id="u2sudah">Saya sudah sebut ✔</button></div>
+    </div>
+    <p class="kecil" id="u2kiraan"></p>
+  </section>
+
+  <!-- UNIT 3 -->
+  <section id="u3" class="skrin">
+    <h2>Unit 3 · Latihan Kata</h2>
+    <div class="tab-bar" id="u3tab">
+      <button class="btn tab aktif" data-l="A">A. Pilih perkataan</button>
+      <button class="btn tab" data-l="B">B. Padankan</button>
+      <button class="btn tab" data-l="C">C. Ejaan</button>
+    </div>
+    <div id="u3isi"></div>
+  </section>
+
+  <!-- UNIT 4 -->
+  <section id="u4" class="skrin">
+    <h2>Unit 4 · Ayat Mudah</h2>
+    <div class="tab-bar" id="u4tab">
+      <button class="btn tab aktif" data-l="lihat">1. Lihat &amp; dengar</button>
+      <button class="btn tab" data-l="susun">2. Susun ayat</button>
+    </div>
+    <div id="u4isi"></div>
+  </section>
+
+  <!-- PENILAIAN -->
+  <section id="nilai" class="skrin">
+    <h2>Penilaian</h2>
+    <div id="nilaiIsi"></div>
+  </section>
+
+  <div class="baris-btn" id="balikMenu" style="display:none"><button class="btn" id="btnMenu">🏠 Menu</button><span></span></div>
+</div>
+
+<div class="modal" id="modalTetapan" role="dialog" aria-modal="true" aria-labelledby="tajukTetapan">
+  <div class="panel">
+    <h2 id="tajukTetapan">⚙️ Tetapan Suara <button class="btn ikon-btn" id="tutupTetapan" aria-label="Tutup">✕</button></h2>
+
+    <fieldset>
+      <legend>Enjin suara</legend>
+      <label class="pilihan"><input type="radio" name="enjin" value="pelayar"> 🔈 Suara pelayar (percuma, boleh luar talian)</label>
+      <label class="pilihan"><input type="radio" name="enjin" value="elevenlabs"> ✨ ElevenLabs (suara semula jadi, perlu internet &amp; kunci API)</label>
+    </fieldset>
+
+    <fieldset id="setPelayar">
+      <legend>Suara pelayar</legend>
+      <div id="pilihSuaraPelayar"></div>
+      <div class="medan"><span>Kelajuan</span><input type="range" id="kadarPelayar" min="0.5" max="1.2" step="0.05"><span id="kadarNilai"></span></div>
+      <div class="info">Senarai suara bergantung pada peranti. Jika sesuatu bahasa tiada suara, pasang pakej suara bahasa itu dalam tetapan peranti (Windows: Tetapan › Masa &amp; bahasa › Pertuturan; Android: Tetapan › Teks-ke-pertuturan).</div>
+    </fieldset>
+
+    <fieldset id="setEL">
+      <legend>ElevenLabs</legend>
+      <div class="medan"><span>Kunci API</span><input type="password" id="elKunci" placeholder="sk_…" autocomplete="off"><button class="btn kecil-btn" id="elLihat" type="button">👁</button></div>
+      <div class="medan"><span>Model</span>
+        <select id="elModel">
+          <option value="eleven_multilingual_v2">Multilingual v2 (kualiti tinggi)</option>
+          <option value="eleven_flash_v2_5">Flash v2.5 (pantas, kredit rendah)</option>
+          <option value="eleven_v3">Eleven v3 (paling ekspresif)</option>
+        </select><span></span></div>
+      <div class="medan"><span>Suara lalai</span><input type="text" id="elSuara" list="senaraiSuaraEL" placeholder="ID suara"><button class="btn kecil-btn" id="elMuat" type="button">⟳ Senarai</button></div>
+      <datalist id="senaraiSuaraEL"></datalist>
+      <div class="info">Pilihan: suara berbeza untuk setiap bahasa (kosongkan untuk guna suara lalai).</div>
+      <div id="elSuaraBahasa"></div>
+      <div class="medan"><span>Kelajuan</span><input type="range" id="elLaju" min="0.7" max="1.2" step="0.05"><span id="elLajuNilai"></span></div>
+      <label class="pilihan"><input type="checkbox" id="elCache"> Simpan audio dalam peranti (jimat kredit &amp; boleh luar talian)</label>
+      <div class="baris-btn" style="margin-top:6px">
+        <button class="btn kecil-btn" id="elPraMuat" type="button">⬇ Pra-muat semua audio modul</button>
+        <button class="btn kecil-btn" id="elKosong" type="button">🗑 Kosongkan audio tersimpan</button>
+      </div>
+      <div class="info" id="elStatus"></div>
+      <div class="info awas">🔒 Kunci API disimpan dalam pelayar peranti ini sahaja dan dihantar terus ke ElevenLabs. <b>Jangan masukkan kunci API ke dalam kod atau repositori GitHub.</b> Setiap sebutan baharu menggunakan kredit akaun ElevenLabs anda; audio yang sudah disimpan tidak dicaj semula.</div>
+    </fieldset>
+
+    <div class="baris-btn">
+      <button class="btn" id="btnTetapSemula" type="button">↺ Tetapan asal</button>
+      <button class="btn utama" id="btnSimpanTetapan" type="button">Simpan</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA ================= */
+const BUAH = [
+ {id:"epal",e:"🍎",bm:"epal",bmS:"e-pal",bi:"apple",biS:"ap-ple",es:"la manzana",esS:"man-za-na",bmA:"Ini epal.",biA:"It is an apple.",esA:"Es una manzana."},
+ {id:"pisang",e:"🍌",bm:"pisang",bmS:"pi-sang",bi:"banana",biS:"ba-na-na",es:"el plátano",esS:"plá-ta-no",bmA:"Ini pisang.",biA:"It is a banana.",esA:"Es un plátano."},
+ {id:"mangga",e:"🥭",bm:"mangga",bmS:"mang-ga",bi:"mango",biS:"man-go",es:"el mango",esS:"man-go",bmA:"Ini mangga.",biA:"It is a mango.",esA:"Es un mango."},
+ {id:"oren",e:"🍊",bm:"oren",bmS:"o-ren",bi:"orange",biS:"or-ange",es:"la naranja",esS:"na-ran-ja",bmA:"Ini oren.",biA:"It is an orange.",esA:"Es una naranja."},
+ {id:"tembikai",e:"🍉",bm:"tembikai",bmS:"tem-bi-kai",bi:"watermelon",biS:"wa-ter-mel-on",es:"la sandía",esS:"san-dí-a",bmA:"Ini tembikai.",biA:"It is a watermelon.",esA:"Es una sandía."},
+ {id:"anggur",e:"🍇",bm:"anggur",bmS:"ang-gur",bi:"grapes",biS:"grapes",es:"las uvas",esS:"u-vas",bmA:"Ini anggur.",biA:"They are grapes.",esA:"Son uvas."},
+ {id:"nanas",e:"🍍",bm:"nanas",bmS:"na-nas",bi:"pineapple",biS:"pine-ap-ple",es:"la piña",esS:"pi-ña",bmA:"Ini nanas.",biA:"It is a pineapple.",esA:"Es una piña."},
+ {id:"strawberi",e:"🍓",bm:"strawberi",bmS:"straw-be-ri",bi:"strawberry",biS:"straw-ber-ry",es:"la fresa",esS:"fre-sa",bmA:"Ini strawberi.",biA:"It is a strawberry.",esA:"Es una fresa."},
+ {id:"kelapa",e:"🥥",bm:"kelapa",bmS:"ke-la-pa",bi:"coconut",biS:"co-co-nut",es:"el coco",esS:"co-co",bmA:"Ini kelapa.",biA:"It is a coconut.",esA:"Es un coco."},
+ {id:"lemon",e:"🍋",bm:"lemon",bmS:"le-mon",bi:"lemon",biS:"lem-on",es:"el limón",esS:"li-món",bmA:"Ini lemon.",biA:"It is a lemon.",esA:"Es un limón."},
+ {id:"pear",e:"🍐",bm:"pear",bmS:"pe-ar",bi:"pear",biS:"pear",es:"la pera",esS:"pe-ra",bmA:"Ini pear.",biA:"It is a pear.",esA:"Es una pera."},
+ {id:"ceri",e:"🍒",bm:"ceri",bmS:"ce-ri",bi:"cherry",biS:"cher-ry",es:"la cereza",esS:"ce-re-za",bmA:"Ini ceri.",biA:"It is a cherry.",esA:"Es una cereza."}
+];
+const L = {
+  bm:{nama:"BM",penuh:"Bahasa Melayu",bendera:"🇲🇾",kod:"ms-MY",alt:["ms","id"],ok:"Betul!",cuba:"Cuba lagi.",ini:"Jawapannya:"},
+  bi:{nama:"BI",penuh:"English",bendera:"🇬🇧",kod:"en-GB",alt:["en"],ok:"Correct!",cuba:"Try again.",ini:"The answer is:"},
+  es:{nama:"Español",penuh:"Español",bendera:"🇪🇸",kod:"es-ES",alt:["es"],ok:"¡Correcto!",cuba:"Inténtalo otra vez.",ini:"La respuesta es:"}
+};
+const BHS = ["bm","bi","es"];
+const NOTA_ES = {manzana:"z = bunyi \"s\"", "plátano":"á = tekan suku kata ini", naranja:"j = bunyi \"h\" garau", "sandía":"í = tekan suku kata ini", "piña":"ñ = bunyi \"ny\" (pi-nya)", "limón":"ó = tekan suku kata ini", cereza:"c dan z = bunyi \"s\"", uvas:"v = bunyi seperti \"b\""};
+
+/* ================= UTILITI ================= */
+const $ = s => document.querySelector(s);
+const kocok = a => {const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+const nama = (b,l) => l==="es" ? b.es.split(" ").slice(1).join(" ") : b[l];
+function esHTML(f){const [a,...r]=f.split(" ");const k=/^(el|los)$/.test(a)?"el":"la";return `<span class="${k}">${a}</span> ${r.join(" ")}`;}
+const papar = (b,l) => l==="es" ? esHTML(b.es) : b[l];
+
+let rekod = {u1:false,u2:false,u3:false,u4:false,nilai:null,u2sebut:{}};
+try{ const r = JSON.parse(localStorage.getItem("jkb_rekod")||"null"); if(r) rekod = Object.assign(rekod,r); }catch(e){}
+function simpan(){ try{ localStorage.setItem("jkb_rekod", JSON.stringify(rekod)); }catch(e){} }
+
+/* ================= TETAPAN & SUARA ================= */
+const TETAPAN_ASAL = {
+  enjin:"pelayar", kadar:0.8, suaraPelayar:{bm:"",bi:"",es:""},
+  el:{kunci:"", model:"eleven_multilingual_v2", suara:"", suaraBahasa:{bm:"",bi:"",es:""}, laju:1.0, cache:true}
+};
+const salin = o => JSON.parse(JSON.stringify(o));
+let tetapan = salin(TETAPAN_ASAL);
+function muatTetapan(){
+  tetapan = salin(TETAPAN_ASAL);
+  try{
+    const t = JSON.parse(localStorage.getItem("jkb_tetapan")||"null");
+    if(t){
+      tetapan = Object.assign(salin(TETAPAN_ASAL), t);
+      tetapan.suaraPelayar = Object.assign({}, TETAPAN_ASAL.suaraPelayar, t.suaraPelayar||{});
+      tetapan.el = Object.assign({}, TETAPAN_ASAL.el, t.el||{});
+      tetapan.el.suaraBahasa = Object.assign({}, TETAPAN_ASAL.el.suaraBahasa, (t.el||{}).suaraBahasa||{});
+    }
+  }catch(e){}
+}
+muatTetapan();
+function simpanTetapan(){ try{ localStorage.setItem("jkb_tetapan", JSON.stringify(tetapan)); }catch(e){} }
+
+function toast(m, ms){ const t=$("#toast"); t.textContent=m; t.classList.add("tunjuk"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("tunjuk"), ms||3500); }
+
+// ---- Suara pelayar (Web Speech API)
+const adaTTS = "speechSynthesis" in window;
+let suara = [];
+function muatSuara(){ suara = speechSynthesis.getVoices(); semakSuara(); if($("#modalTetapan").classList.contains("buka")) isiSuaraPelayar(); }
+if(adaTTS){ muatSuara(); speechSynthesis.onvoiceschanged = muatSuara; }
+function suaraBahasa(l){ const c=L[l]; return suara.filter(v=>v.lang && c.alt.concat([c.kod.slice(0,2)]).some(p=>v.lang.toLowerCase().startsWith(p))); }
+function cariSuara(l){
+  const c = L[l]; if(!suara.length) return null;
+  if(tetapan.suaraPelayar[l]){ const v = suara.find(v=>v.voiceURI===tetapan.suaraPelayar[l]); if(v) return v; }
+  return suara.find(v=>v.lang && v.lang.replace("_","-").toLowerCase()===c.kod.toLowerCase())
+      || c.alt.map(p=>suara.find(v=>v.lang && v.lang.toLowerCase().startsWith(p))).find(Boolean) || null;
+}
+function gunaEL(l){ return tetapan.enjin==="elevenlabs" && tetapan.el.kunci && suaraEL(l); }
+function semakSuara(){
+  const el = $("#amaranSuara"); if(!el) return;
+  if(tetapan.enjin==="elevenlabs" && tetapan.el.kunci){ el.style.display="none"; return; }
+  if(!adaTTS){ el.style.display="block"; el.textContent="🔇 Pelayar ini tidak menyokong suara. Gunakan Chrome atau Edge terkini, atau pilih ElevenLabs dalam ⚙️ Tetapan."; return; }
+  if(!suara.length) return;
+  const tiada = BHS.filter(l=>!cariSuara(l)).map(l=>L[l].penuh);
+  el.style.display = tiada.length ? "block" : "none";
+  el.textContent = tiada.length ? "ℹ️ Suara " + tiada.join(", ") + " tiada pada peranti ini. Pasang pakej suara bahasa itu dalam tetapan peranti, atau guna ElevenLabs dalam ⚙️ Tetapan." : "";
+}
+function sebutPelayar(t,l,perlahan){
+  if(!adaTTS) return;
+  const u = new SpeechSynthesisUtterance(t), v = cariSuara(l);
+  u.lang = v ? v.lang : L[l].kod; if(v) u.voice = v;
+  u.rate = perlahan ? Math.max(0.4, tetapan.kadar*0.62) : tetapan.kadar;
+  speechSynthesis.speak(u);
+}
+
+// ---- ElevenLabs
+const CACHE_TTS = "jkb-tts-v1", memoriAudio = new Map();
+const KOD_ISO = {bm:"ms", bi:"en", es:"es"};
+function suaraEL(l){ return (tetapan.el.suaraBahasa[l]||"").trim() || (tetapan.el.suara||"").trim(); }
+function kunciCache(t,l,perlahan){
+  return "https://jkb-tts.local/" + [tetapan.el.model, suaraEL(l), l, perlahan?"perlahan":(tetapan.el.laju+"")].map(encodeURIComponent).join("/") + "?t=" + encodeURIComponent(t);
+}
+async function audioDariCache(k){
+  if(!tetapan.el.cache || !("caches" in window)) return null;
+  try{ const r = await (await caches.open(CACHE_TTS)).match(k); return r ? await r.blob() : null; }catch(e){ return null; }
+}
+async function ambilEL(t,l,perlahan){
+  const k = kunciCache(t,l,perlahan);
+  if(memoriAudio.has(k)) return memoriAudio.get(k);
+  let blob = await audioDariCache(k);
+  if(!blob){
+    const body = {text:t, model_id:tetapan.el.model,
+      voice_settings:{stability:0.5, similarity_boost:0.75, speed: perlahan ? 0.7 : Number(tetapan.el.laju)}};
+    if(tetapan.el.model !== "eleven_multilingual_v2") body.language_code = KOD_ISO[l];
+    const r = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(suaraEL(l)) + "?output_format=mp3_44100_128", {
+      method:"POST", headers:{"xi-api-key":tetapan.el.kunci, "Content-Type":"application/json", "Accept":"audio/mpeg"}, body:JSON.stringify(body)});
+    if(!r.ok){
+      let m = ""; try{ const j = await r.json(); m = j.detail ? (j.detail.message || (typeof j.detail==="string" ? j.detail : JSON.stringify(j.detail))) : ""; }catch(e){}
+      throw new Error("ElevenLabs " + r.status + (m ? ": " + m : ""));
+    }
+    blob = await r.blob();
+    if(tetapan.el.cache && "caches" in window){
+      try{ await (await caches.open(CACHE_TTS)).put(k, new Response(blob, {headers:{"Content-Type":"audio/mpeg"}})); }catch(e){}
+    }
+  }
+  const url = URL.createObjectURL(blob); memoriAudio.set(k, url); return url;
+}
+
+// ---- Satu fungsi untuk semua sebutan
+let audioKini = null, giliran = 0;
+function hentiSuara(){ giliran++; if(adaTTS) speechSynthesis.cancel(); if(audioKini){ audioKini.pause(); audioKini = null; } }
+async function sebut(t,l,perlahan){
+  if(!t) return;
+  hentiSuara(); const id = giliran;
+  if(gunaEL(l)){
+    try{
+      const url = await ambilEL(t,l,perlahan);
+      if(id !== giliran) return;
+      audioKini = new Audio(url); await audioKini.play(); return;
+    }catch(e){
+      if(id !== giliran) return;
+      toast("⚠️ " + e.message + " — suara pelayar digunakan.", 5000);
+    }
+  }
+  sebutPelayar(t,l,perlahan);
+}
+
+// ---- Panel tetapan
+const CONTOH = {bm:"Ini epal.", bi:"It is an apple.", es:"Es una manzana."};
+function isiSuaraPelayar(){
+  $("#pilihSuaraPelayar").innerHTML = BHS.map(l=>{
+    const senarai = suaraBahasa(l);
+    return `<div class="medan"><span>${L[l].bendera} ${L[l].nama}</span>
+      <select data-sp="${l}"><option value="">Automatik${senarai.length?"":" (tiada suara)"}</option>
+      ${senarai.map(v=>`<option value="${v.voiceURI.replace(/"/g,"&quot;")}" ${v.voiceURI===tetapan.suaraPelayar[l]?"selected":""}>${v.name} (${v.lang})</option>`).join("")}</select>
+      <button class="btn kecil-btn" type="button" data-uji="${l}">▶ Uji</button></div>`;
+  }).join("");
+}
+function isiBorang(){
+  document.querySelectorAll('input[name=enjin]').forEach(r=>r.checked = r.value===tetapan.enjin);
+  isiSuaraPelayar();
+  $("#kadarPelayar").value = tetapan.kadar; $("#kadarNilai").textContent = tetapan.kadar+"×";
+  $("#elKunci").value = tetapan.el.kunci; $("#elModel").value = tetapan.el.model;
+  $("#elSuara").value = tetapan.el.suara;
+  $("#elSuaraBahasa").innerHTML = BHS.map(l=>`<div class="medan"><span>${L[l].bendera} ${L[l].nama}</span>
+    <input type="text" list="senaraiSuaraEL" data-elb="${l}" value="${(tetapan.el.suaraBahasa[l]||"").replace(/"/g,"&quot;")}" placeholder="(guna suara lalai)">
+    <button class="btn kecil-btn" type="button" data-uji="${l}">▶ Uji</button></div>`).join("");
+  $("#elLaju").value = tetapan.el.laju; $("#elLajuNilai").textContent = tetapan.el.laju+"×";
+  $("#elCache").checked = tetapan.el.cache;
+  togolSet(); kiraCache();
+}
+function bacaBorang(){
+  tetapan.enjin = (document.querySelector('input[name=enjin]:checked')||{}).value || "pelayar";
+  document.querySelectorAll("[data-sp]").forEach(s=>tetapan.suaraPelayar[s.dataset.sp] = s.value);
+  tetapan.kadar = Number($("#kadarPelayar").value);
+  tetapan.el.kunci = $("#elKunci").value.trim(); tetapan.el.model = $("#elModel").value;
+  tetapan.el.suara = $("#elSuara").value.trim();
+  document.querySelectorAll("[data-elb]").forEach(i=>tetapan.el.suaraBahasa[i.dataset.elb] = i.value.trim());
+  tetapan.el.laju = Number($("#elLaju").value); tetapan.el.cache = $("#elCache").checked;
+}
+function togolSet(){
+  const el = (document.querySelector('input[name=enjin]:checked')||{}).value === "elevenlabs";
+  $("#setEL").classList.toggle("sembunyi", !el); $("#setPelayar").classList.toggle("sembunyi", el);
+}
+async function kiraCache(){
+  const s = $("#elStatus");
+  if(!("caches" in window)){ s.textContent = "Simpanan audio tidak disokong (buka melalui https atau localhost)."; return; }
+  try{ const n = (await (await caches.open(CACHE_TTS)).keys()).length; s.textContent = `Audio ElevenLabs tersimpan: ${n} klip.`; }catch(e){ s.textContent=""; }
+}
+function semuaTeksModul(){
+  const set = [];
+  BUAH.forEach(b=>BHS.forEach(l=>{ set.push([b[l],l,false],[b[l],l,true],[b[l+"A"],l,false]); }));
+  BHS.forEach(l=>set.push([L[l].ok,l,false],[L[l].cuba,l,false]));
+  ["Pilih satu unit untuk mula.","Lihat gambar. Ketik butang pembesar suara untuk dengar.",
+   "Pilih bahasa dan buah. Dengar, rakam suara kamu, kemudian dengar semula.","Jawab sembilan soalan. Buat sendiri ya.","Unit satu selesai. Bagus!"].forEach(t=>set.push([t,"bm",false]));
+  return set;
+}
+function bukaTetapan(){ isiBorang(); $("#modalTetapan").classList.add("buka"); }
+function tutupTetapan(simpanKah){ if(simpanKah!==true) muatTetapan(); $("#modalTetapan").classList.remove("buka"); }
+$("#btnTetapan").onclick = bukaTetapan;
+$("#tutupTetapan").onclick = ()=>tutupTetapan();
+$("#modalTetapan").addEventListener("click", e=>{ if(e.target.id==="modalTetapan") tutupTetapan(); });
+document.querySelectorAll('input[name=enjin]').forEach(r=>r.onchange = togolSet);
+$("#kadarPelayar").oninput = e=>$("#kadarNilai").textContent = e.target.value+"×";
+$("#elLaju").oninput = e=>$("#elLajuNilai").textContent = e.target.value+"×";
+$("#elLihat").onclick = ()=>{ const i=$("#elKunci"); i.type = i.type==="password" ? "text" : "password"; };
+$("#modalTetapan").addEventListener("click", e=>{
+  const u = e.target.closest("[data-uji]"); if(!u) return;
+  bacaBorang(); sebut(CONTOH[u.dataset.uji], u.dataset.uji);   // diuji; hanya disimpan jika tekan Simpan
+});
+$("#elMuat").onclick = async ()=>{
+  const k = $("#elKunci").value.trim(); if(!k){ toast("Masukkan kunci API dahulu."); return; }
+  $("#elStatus").textContent = "Memuat senarai suara…";
+  try{
+    const r = await fetch("https://api.elevenlabs.io/v1/voices", {headers:{"xi-api-key":k}});
+    if(!r.ok) throw new Error("ElevenLabs " + r.status + (r.status===401 ? " (kunci API tidak sah atau tiada kebenaran voices_read)" : ""));
+    const j = await r.json(), v = j.voices || [];
+    $("#senaraiSuaraEL").innerHTML = v.map(x=>`<option value="${x.voice_id}">${x.name}${x.labels&&x.labels.accent?" · "+x.labels.accent:""}</option>`).join("");
+    $("#elStatus").textContent = `${v.length} suara dimuat. Klik medan ID suara untuk memilih daripada senarai.`;
+    if(!$("#elSuara").value && v[0]) $("#elSuara").value = v[0].voice_id;
+  }catch(e){ $("#elStatus").textContent = "⚠️ " + e.message; }
+};
+$("#elKosong").onclick = async ()=>{
+  if(!confirm("Padam semua audio ElevenLabs yang tersimpan pada peranti ini?")) return;
+  try{ await caches.delete(CACHE_TTS); }catch(e){}
+  memoriAudio.forEach(u=>URL.revokeObjectURL(u)); memoriAudio.clear(); kiraCache();
+};
+$("#elPraMuat").onclick = async ()=>{
+  bacaBorang();
+  if(!tetapan.el.kunci || !suaraEL("bm")){ toast("Isi kunci API dan ID suara dahulu."); return; }
+  if(!tetapan.el.cache){ toast("Hidupkan 'Simpan audio dalam peranti' dahulu."); return; }
+  simpanTetapan();
+  const set = semuaTeksModul(), btn = $("#elPraMuat"); btn.disabled = true;
+  const aksara = set.reduce((n,x)=>n+x[0].length,0);
+  if(!confirm(`Pra-muat ${set.length} klip audio (kira-kira ${aksara} aksara kredit ElevenLabs; klip yang sudah tersimpan tidak dicaj semula). Teruskan?`)){ btn.disabled=false; return; }
+  let siap = 0;
+  try{
+    for(const [t,l,p] of set){ await ambilEL(t,l,p); siap++; $("#elStatus").textContent = `Memuat ${siap}/${set.length}…`; }
+    $("#elStatus").textContent = `✔ Selesai. ${set.length} klip tersimpan — modul boleh digunakan luar talian.`;
+  }catch(e){ $("#elStatus").textContent = `⚠️ Berhenti pada ${siap}/${set.length}: ${e.message}`; }
+  btn.disabled = false;
+};
+$("#btnTetapSemula").onclick = ()=>{ const k = tetapan.el.kunci; tetapan = salin(TETAPAN_ASAL); tetapan.el.kunci = k; isiBorang(); };
+$("#btnSimpanTetapan").onclick = ()=>{
+  bacaBorang();
+  if(tetapan.enjin==="elevenlabs" && (!tetapan.el.kunci || !suaraEL("bm"))){ toast("ElevenLabs perlukan kunci API dan ID suara."); return; }
+  simpanTetapan(); semakSuara(); tutupTetapan(true); toast("✔ Tetapan suara disimpan.");
+};
+
+document.addEventListener("click", e=>{
+  const a = e.target.closest("[data-dengar-arahan]"); if(a) sebut(a.dataset.dengarArahan,"bm");
+});
+
+/* ================= NAVIGASI ================= */
+function ke(id){
+  hentiSuara();
+  document.querySelectorAll(".skrin").forEach(s=>s.classList.remove("aktif"));
+  $("#"+id).classList.add("aktif");
+  $("#balikMenu").style.display = id==="menu" ? "none" : "flex";
+  window.scrollTo({top:0,behavior:"smooth"});
+  ({menu:binaMenu,u1:mulaU1,u2:mulaU2,u3:()=>mulaU3("A"),u4:()=>mulaU4("lihat"),nilai:mulaNilai})[id]();
+}
+$("#btnMenu").onclick = ()=>ke("menu");
+$("#btnReset").onclick = ()=>{ if(confirm("Padam semua rekod kemajuan pada peranti ini?")){ rekod={u1:false,u2:false,u3:false,u4:false,nilai:null,u2sebut:{}}; simpan(); binaMenu(); } };
+
+const UNIT = [
+  {id:"u1",ikon:"👀",t:"Unit 1 · Kenal & Dengar",d:"12 kad kata dalam 3 bahasa"},
+  {id:"u2",ikon:"🎙️",t:"Unit 2 · Sebut & Rakam",d:"Dengar, sebut, rakam suara sendiri"},
+  {id:"u3",ikon:"✏️",t:"Unit 3 · Latihan Kata",d:"Pilih perkataan · Padankan · Ejaan"},
+  {id:"u4",ikon:"💬",t:"Unit 4 · Ayat Mudah",d:"Ini epal. · It is an apple. · Es una manzana."},
+  {id:"nilai",ikon:"📋",t:"Penilaian",d:"9 soalan, 3 setiap bahasa"}
+];
+function binaMenu(){
+  $("#senaraiUnit").innerHTML = UNIT.map(u=>{
+    const siap = u.id==="nilai" ? !!rekod.nilai : rekod[u.id];
+    let st = siap ? "✔ Selesai" : "Belum";
+    if(u.id==="nilai" && rekod.nilai) st = "✔ " + BHS.map(l=>L[l].nama+" "+rekod.nilai[l]+"/3").join(" · ");
+    return `<button class="unit ${siap?"siap":""}" data-ke="${u.id}"><div class="no">${u.ikon}</div><div class="isi"><b>${u.t}</b><small>${u.d}</small></div><div class="status">${st}</div></button>`;
+  }).join("");
+  document.querySelectorAll("[data-ke]").forEach(b=>b.onclick=()=>ke(b.dataset.ke));
+}
+
+/* ================= UNIT 1 ================= */
+let u1i = 0, u1lihat = new Set();
+function mulaU1(){ u1i = 0; u1lihat = new Set(); paparU1(); }
+function skHTML(s){ return s.split("-").map(x=>`<span class="sk">${x}</span>`).join("<span class='kecil'>·</span>"); }
+function paparU1(){
+  const b = BUAH[u1i]; u1lihat.add(u1i);
+  const noun = b.es.split(" ").slice(1).join(" ");
+  $("#u1kad").innerHTML = `<div class="gambar">${b.e}</div>` + BHS.map(l=>`
+    <div class="baris-kata">
+      <div class="bendera">${L[l].bendera}</div>
+      <div class="kata" data-l="${l}">${papar(b,l)}<small data-sk>${skHTML(b[l+"S"])}</small></div>
+      <button class="btn ikon-btn kedua" data-s="${l}" title="Dengar">🔊</button>
+      <button class="btn ikon-btn" data-p="${l}" title="Perlahan">🐢</button>
+    </div>`).join("") + (NOTA_ES[noun] ? `<div class="nota-es">🇪🇸 Tip sebutan: <b>${noun}</b> — ${NOTA_ES[noun]}</div>` : "");
+  $("#u1kad").querySelectorAll("[data-s]").forEach(x=>x.onclick=()=>sebut(b[x.dataset.s],x.dataset.s));
+  $("#u1kad").querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>sebut(b[x.dataset.p],x.dataset.p,true));
+  $("#u1kad").querySelectorAll(".kata").forEach(k=>k.onclick=()=>{
+    const l = k.dataset.l, sks = k.querySelectorAll(".sk");
+    sebut(b[l],l,true);
+    sks.forEach((s,i)=>{ setTimeout(()=>s.classList.add("nyala"),i*450); setTimeout(()=>s.classList.remove("nyala"),i*450+430); });
+  });
+  $("#u1no").textContent = `Kad ${u1i+1} daripada ${BUAH.length}`;
+  $("#u1bar").style.width = (u1lihat.size/BUAH.length*100)+"%";
+  $("#u1prev").disabled = u1i===0;
+  $("#u1next").textContent = u1i===BUAH.length-1 ? "Selesai ✔" : "Seterusnya ▶";
+  setTimeout(()=>sebut(b.bm,"bm"),250);
+}
+$("#u1prev").onclick = ()=>{ if(u1i>0){u1i--;paparU1();} };
+$("#u1next").onclick = ()=>{
+  if(u1i<BUAH.length-1){u1i++;paparU1();}
+  else { rekod.u1=true; simpan(); $("#u1kad").innerHTML=`<div style="text-align:center"><div class="gambar">✅</div><h2>Unit 1 selesai! Bagus.</h2><button class="btn utama" id="u1menu">Kembali ke Menu</button></div>`; $("#u1menu").onclick=()=>ke("menu"); sebut("Unit satu selesai. Bagus!","bm"); }
+};
+
+/* ================= UNIT 2 ================= */
+let u2l = "bm", u2b = 0, rakaman = null, perakam = null, urlRakam = null;
+function mulaU2(){
+  $("#u2bahasa").innerHTML = BHS.map(l=>`<button class="btn ${l===u2l?"aktif":""}" data-l="${l}">${L[l].bendera} ${L[l].penuh}</button>`).join("");
+  $("#u2bahasa").querySelectorAll("button").forEach(x=>x.onclick=()=>{u2l=x.dataset.l;mulaU2();});
+  $("#u2buah").innerHTML = BUAH.map((b,i)=>`<button class="${i===u2b?"aktif":""}" data-i="${i}">${b.e}${rekod.u2sebut[u2l+"_"+b.id]?'<span class="tick">✔</span>':""}</button>`).join("");
+  $("#u2buah").querySelectorAll("button").forEach(x=>x.onclick=()=>{u2b=+x.dataset.i;mulaU2();});
+  const b = BUAH[u2b];
+  $("#u2gambar").textContent = b.e;
+  $("#u2kata").innerHTML = papar(b,u2l);
+  $("#u2sk").textContent = b[u2l+"S"];
+  $("#u2main").disabled = true; urlRakam = null; $("#u2info").textContent = "";
+  const n = Object.keys(rekod.u2sebut).length;
+  $("#u2kiraan").textContent = `Sudah disebut: ${n} daripada ${BUAH.length*3} (12 buah × 3 bahasa). Unit selesai selepas 12 sebutan.`;
+}
+$("#u2model").onclick = ()=>sebut(BUAH[u2b][u2l],u2l,false);
+$("#u2rakam").onclick = async ()=>{
+  const btn = $("#u2rakam");
+  if(!navigator.mediaDevices || !window.MediaRecorder){ $("#u2info").textContent="Rakaman tidak disokong pada pelayar ini. Sebut dengan kuat kepada guru, kemudian ketik \"Saya sudah sebut\"."; return; }
+  try{
+    const strim = await navigator.mediaDevices.getUserMedia({audio:true});
+    const ketulan = []; perakam = new MediaRecorder(strim);
+    perakam.ondataavailable = e=>ketulan.push(e.data);
+    perakam.onstop = ()=>{
+      strim.getTracks().forEach(t=>t.stop());
+      if(urlRakam) URL.revokeObjectURL(urlRakam);
+      urlRakam = URL.createObjectURL(new Blob(ketulan,{type:perakam.mimeType||"audio/webm"}));
+      btn.classList.remove("merakam"); btn.textContent="🎙️ Rakam semula";
+      $("#u2main").disabled = false; $("#u2info").textContent = "Ketik ▶ untuk dengar suara kamu, kemudian bandingkan dengan model.";
+    };
+    perakam.start(); btn.classList.add("merakam"); btn.textContent="● Merakam…";
+    $("#u2info").textContent = "Sebut sekarang!";
+    setTimeout(()=>{ if(perakam && perakam.state==="recording") perakam.stop(); }, 3000);
+  }catch(e){ $("#u2info").textContent = "Mikrofon tidak dibenarkan. Benarkan akses mikrofon dalam pelayar, atau sebut dengan kuat kepada guru."; }
+};
+$("#u2main").onclick = ()=>{ if(urlRakam) new Audio(urlRakam).play(); };
+$("#u2sudah").onclick = ()=>{
+  rekod.u2sebut[u2l+"_"+BUAH[u2b].id] = true;
+  if(Object.keys(rekod.u2sebut).length >= 12) rekod.u2 = true;
+  simpan(); sebut(L[u2l].ok,u2l);
+  u2b = (u2b+1) % BUAH.length; mulaU2();
+};
+
+/* ================= UNIT 3 ================= */
+const u3siap = {A:false,B:false,C:false};
+function tabAktif(barId,l){ document.querySelectorAll(barId+" .tab").forEach(t=>t.classList.toggle("aktif",t.dataset.l===l)); }
+document.querySelectorAll("#u3tab .tab").forEach(t=>t.onclick=()=>mulaU3(t.dataset.l));
+function tandaU3(l){ u3siap[l]=true; if(u3siap.A&&u3siap.B&&u3siap.C){ rekod.u3=true; simpan(); } }
+function mulaU3(l){ tabAktif("#u3tab",l); ({A:latA,B:latB,C:latC})[l](); }
+
+// Soalan pilihan generik (digunakan oleh Latihan A dan Penilaian)
+function soalanPilih(bekas, s, opts){
+  // s = {buah, l, jenis:"gambar"|"dengar"}, opts = {cubaanMaks, selesai(betul)}
+  const pilihan = kocok([s.buah, ...kocok(BUAH.filter(x=>x.id!==s.buah.id)).slice(0,2)]);
+  const dengar = s.jenis==="dengar";
+  bekas.innerHTML = `
+    <div class="kad">
+      ${dengar
+        ? `<div class="soalan-teks">${L[s.l].bendera} Dengar dan pilih gambar.</div>
+           <div style="text-align:center"><button class="btn kedua" id="sqDengar" style="font-size:40px;width:110px;height:110px;border-radius:50%">🔊</button>
+           <button class="btn ikon-btn" id="sqPerlahan">🐢</button></div>`
+        : `<div class="gambar">${s.buah.e}</div><div class="soalan-teks">${L[s.l].bendera} Pilih perkataan yang betul (${L[s.l].penuh}).</div>`}
+      <div class="opsyen g3 ${dengar?"":"teks"}">
+        ${pilihan.map(p=>`<button class="op ${dengar?"gambar-op":""}" data-id="${p.id}">${dengar?p.e:papar(p,s.l)}</button>`).join("")}
+      </div>
+      <div class="maklum" id="sqMaklum"></div>
+    </div>`;
+  if(dengar){
+    bekas.querySelector("#sqDengar").onclick=()=>sebut(s.buah[s.l],s.l);
+    bekas.querySelector("#sqPerlahan").onclick=()=>sebut(s.buah[s.l],s.l,true);
+    setTimeout(()=>sebut(s.buah[s.l],s.l),300);
+  }
+  let cubaan = 0, tamat = false;
+  bekas.querySelectorAll(".op").forEach(btn=>btn.onclick=()=>{
+    if(tamat) return;
+    const m = bekas.querySelector("#sqMaklum");
+    if(btn.dataset.id===s.buah.id){
+      tamat=true; btn.classList.add("betul"); m.className="maklum ok"; m.textContent="✔ "+L[s.l].ok;
+      sebut(s.buah[s.l],s.l); opts.selesai(cubaan===0);
+    } else {
+      cubaan++; btn.classList.add("salah");
+      if(cubaan>=opts.cubaanMaks){
+        tamat=true; const b = bekas.querySelector(`.op[data-id="${s.buah.id}"]`); b.classList.add("tunjuk");
+        m.className="maklum cuba"; m.textContent=L[s.l].ini+" "+s.buah[s.l]; sebut(s.buah[s.l],s.l,true); opts.selesai(false);
+      } else { m.className="maklum cuba"; m.textContent=L[s.l].cuba; }
+    }
+  });
+}
+
+function latA(){
+  const set = kocok(BUAH).slice(0,6).map((b,i)=>({buah:b,l:BHS[i%3],jenis:"gambar"}));
+  let i = 0;
+  const isi = $("#u3isi");
+  const papar1 = ()=>{
+    isi.innerHTML = `<div class="arahan"><span>Lihat gambar. Pilih perkataan yang betul.</span></div><div class="bar"><i style="width:${i/6*100}%"></i></div><div id="aSoalan"></div><div class="baris-btn"><span class="kecil">Soalan ${i+1}/6</span><button class="btn utama" id="aNext" style="visibility:hidden">Seterusnya ▶</button></div>`;
+    soalanPilih($("#aSoalan"), set[i], {cubaanMaks:2, selesai:()=>{ $("#aNext").style.visibility="visible"; }});
+    $("#aNext").onclick = ()=>{ i++; if(i<6) papar1(); else { tandaU3("A"); isi.innerHTML = selesaiHTML("Latihan A selesai!","B"); ikatLanjut(); } };
+  };
+  papar1();
+}
+function selesaiHTML(t,next){
+  return `<div class="kad" style="text-align:center"><div class="gambar">✅</div><h2>${t}</h2>
+    <div class="baris-btn" style="justify-content:center">${next?`<button class="btn utama" data-lanjut="${next}">Teruskan ke Latihan ${next} ▶</button>`:`<button class="btn utama" data-ke-menu>Kembali ke Menu</button>`}</div></div>`;
+}
+function ikatLanjut(){
+  document.querySelectorAll("[data-lanjut]").forEach(b=>b.onclick=()=>mulaU3(b.dataset.lanjut));
+  document.querySelectorAll("[data-ke-menu]").forEach(b=>b.onclick=()=>ke("menu"));
+}
+
+function latB(){
+  let pusingan = 0;
+  const isi = $("#u3isi");
+  const papar1 = ()=>{
+    const set = kocok(BUAH).slice(0,4);
+    isi.innerHTML = `<div class="arahan"><span>Ketik satu perkataan dalam setiap lajur yang sama maksud. Ketik untuk dengar.</span></div>
+      <p class="kecil">Set ${pusingan+1} daripada 2</p>
+      <div class="lajur3">${BHS.map(l=>`<div><h3>${L[l].bendera} ${L[l].nama}</h3>${kocok(set).map(b=>`<button class="cip" data-l="${l}" data-id="${b.id}">${papar(b,l)}</button>`).join("")}</div>`).join("")}</div>
+      <div class="maklum" id="bMaklum"></div>`;
+    let pilih = {}, padan = 0;
+    isi.querySelectorAll(".cip").forEach(c=>c.onclick=()=>{
+      if(c.classList.contains("padan")) return;
+      const l = c.dataset.l; sebut(BUAH.find(b=>b.id===c.dataset.id)[l], l);
+      isi.querySelectorAll(`.cip[data-l="${l}"]`).forEach(x=>x.classList.remove("pilih"));
+      c.classList.add("pilih"); pilih[l]=c;
+      if(BHS.every(x=>pilih[x])){
+        const ids = BHS.map(x=>pilih[x].dataset.id), m = $("#bMaklum");
+        if(ids.every(x=>x===ids[0])){
+          BHS.forEach(x=>{pilih[x].classList.remove("pilih");pilih[x].classList.add("padan");});
+          m.className="maklum ok"; m.textContent="✔ Betul! "+BUAH.find(b=>b.id===ids[0]).e; padan++;
+          if(padan===4){
+            pusingan++;
+            setTimeout(()=>{ if(pusingan<2) papar1(); else { tandaU3("B"); isi.innerHTML=selesaiHTML("Latihan B selesai!","C"); ikatLanjut(); } },1000);
+          }
+        } else {
+          BHS.map(x=>pilih[x]).forEach(el=>{el.classList.remove("pilih");el.classList.add("salah");setTimeout(()=>el.classList.remove("salah"),400);});
+          m.className="maklum cuba"; m.textContent="Belum sepadan. Cuba lagi.";
+        }
+        setTimeout(()=>{pilih={};},10);
+      }
+    });
+  };
+  papar1();
+}
+
+function latC(){
+  const set = kocok(BUAH).slice(0,6).map((b,i)=>({buah:b,l:BHS[i%3]}));
+  let i = 0;
+  const isi = $("#u3isi");
+  const papar1 = ()=>{
+    const s = set[i], kata = nama(s.buah,s.l);
+    const kedudukan = [...kata].map((c,k)=>/[a-záéíóúñ]/i.test(c)?k:-1).filter(k=>k>=0);
+    const k = kedudukan[Math.floor(Math.random()*kedudukan.length)], betul = kata[k].toLowerCase();
+    const lain = kocok([..."aeioumnprstlgk"].filter(c=>c!==betul)).slice(0,2);
+    const ops = kocok([betul,...lain]);
+    const paparKata = (isi)=>[...kata].map((c,j)=>j===k?`<span class="kosong">${isi||"&nbsp;"}</span>`:c).join("");
+    isi.innerHTML = `<div class="arahan"><span>Huruf apa yang hilang? Ketik 🔊 untuk dengar perkataan.</span></div>
+      <div class="bar"><i style="width:${i/6*100}%"></i></div>
+      <div class="kad"><div class="gambar">${s.buah.e}</div>
+        <div class="soalan-teks">${L[s.l].bendera} ${L[s.l].penuh} <button class="btn ikon-btn kedua" id="cDengar">🔊</button></div>
+        <div class="perkataan-ejaan" id="cKata">${paparKata()}</div>
+        <div class="opsyen g3">${ops.map(o=>`<button class="op" data-h="${o}">${o}</button>`).join("")}</div>
+        <div class="maklum" id="cMaklum"></div></div>
+      <div class="baris-btn"><span class="kecil">Soalan ${i+1}/6</span><button class="btn utama" id="cNext" style="visibility:hidden">Seterusnya ▶</button></div>`;
+    $("#cDengar").onclick=()=>sebut(s.buah[s.l],s.l);
+    let cubaan=0, tamat=false;
+    isi.querySelectorAll(".op").forEach(b=>b.onclick=()=>{
+      if(tamat) return; const m=$("#cMaklum");
+      if(b.dataset.h===betul){ tamat=true; b.classList.add("betul"); $("#cKata").innerHTML=paparKata(kata[k]); m.className="maklum ok"; m.textContent="✔ "+L[s.l].ok; sebut(s.buah[s.l],s.l); $("#cNext").style.visibility="visible"; }
+      else { cubaan++; b.classList.add("salah");
+        if(cubaan>=2){ tamat=true; isi.querySelector(`.op[data-h="${betul}"]`).classList.add("tunjuk"); $("#cKata").innerHTML=paparKata(kata[k]); m.className="maklum cuba"; m.textContent=L[s.l].ini+" "+kata; sebut(s.buah[s.l],s.l,true); $("#cNext").style.visibility="visible"; }
+        else { m.className="maklum cuba"; m.textContent=L[s.l].cuba; } }
+    });
+    $("#cNext").onclick=()=>{ i++; if(i<6) papar1(); else { tandaU3("C"); isi.innerHTML=selesaiHTML(rekod.u3?"Unit 3 selesai! ✔":"Latihan C selesai!", null); ikatLanjut(); } };
+  };
+  papar1();
+}
+
+/* ================= UNIT 4 ================= */
+document.querySelectorAll("#u4tab .tab").forEach(t=>t.onclick=()=>mulaU4(t.dataset.l));
+function mulaU4(l){ tabAktif("#u4tab",l); l==="lihat" ? u4Lihat() : u4Susun(); }
+let u4i = 0;
+function u4Lihat(){
+  const b = BUAH[u4i], isi = $("#u4isi");
+  isi.innerHTML = `<div class="arahan"><span>Dengar dan baca ayat dalam 3 bahasa. Sebut bersama.</span></div>
+    <div class="kad"><div class="gambar">${b.e}</div>
+    <div class="ayat-contoh">${BHS.map(l=>`<div>${L[l].bendera}<span>${b[l+"A"]}</span><button class="btn ikon-btn kedua" data-l="${l}">🔊</button></div>`).join("")}</div></div>
+    <div class="baris-btn"><button class="btn" id="u4p" ${u4i===0?"disabled":""}>◀</button><span class="kecil">${u4i+1}/${BUAH.length}</span>
+    <button class="btn utama" id="u4n">${u4i===BUAH.length-1?"Ke Susun Ayat ▶":"▶"}</button></div>`;
+  isi.querySelectorAll("[data-l]").forEach(x=>x.onclick=()=>sebut(b[x.dataset.l+"A"],x.dataset.l));
+  $("#u4p").onclick=()=>{u4i--;u4Lihat();};
+  $("#u4n").onclick=()=>{ if(u4i<BUAH.length-1){u4i++;u4Lihat();} else mulaU4("susun"); };
+}
+function u4Susun(){
+  const set = kocok(BUAH).slice(0,6).map((b,i)=>({buah:b,l:BHS[i%3]}));
+  let i = 0; const isi = $("#u4isi");
+  const papar1 = ()=>{
+    const s = set[i], ayat = s.buah[s.l+"A"], kata = ayat.replace(/\.$/,"").split(" ");
+    let campur = kocok(kata); let n=0; while(campur.join(" ")===kata.join(" ") && n++<10) campur = kocok(kata);
+    let susun = [];
+    isi.innerHTML = `<div class="arahan"><span>Ketik perkataan mengikut urutan untuk membina ayat.</span></div>
+      <div class="bar"><i style="width:${i/6*100}%"></i></div>
+      <div class="kad"><div class="gambar">${s.buah.e}</div>
+      <div class="soalan-teks">${L[s.l].bendera} ${L[s.l].penuh}</div>
+      <div class="slot" id="slot"></div>
+      <div class="bank">${campur.map((w,j)=>`<button class="token" data-j="${j}">${w}</button>`).join("")}</div>
+      <div class="maklum" id="sMaklum"></div>
+      <div class="baris-btn"><button class="btn" id="sUlang">↺ Susun semula</button><button class="btn kedua" id="sDengar">🔊 Dengar ayat</button></div></div>
+      <div class="baris-btn"><span class="kecil">Ayat ${i+1}/6</span><button class="btn utama" id="sNext" style="visibility:hidden">Seterusnya ▶</button></div>`;
+    let cubaan = 0;
+    const kemas = ()=>{ $("#slot").innerHTML = susun.map(j=>campur[j]).join(" ") + (susun.length===kata.length?".":""); };
+    $("#sDengar").onclick=()=>sebut(ayat,s.l);
+    $("#sUlang").onclick=()=>{ susun=[]; isi.querySelectorAll(".token").forEach(t=>t.disabled=false); $("#slot").className="slot"; kemas(); };
+    isi.querySelectorAll(".token").forEach(t=>t.onclick=()=>{
+      t.disabled = true; susun.push(+t.dataset.j); kemas();
+      if(susun.length===kata.length){
+        const m = $("#sMaklum");
+        if(susun.map(j=>campur[j]).join(" ")===kata.join(" ")){
+          $("#slot").className="slot betul"; m.className="maklum ok"; m.textContent="✔ "+L[s.l].ok; sebut(ayat,s.l); $("#sNext").style.visibility="visible";
+        } else {
+          cubaan++;
+          if(cubaan>=2){ $("#slot").textContent=ayat; $("#slot").className="slot betul"; m.className="maklum cuba"; m.textContent=L[s.l].ini; sebut(ayat,s.l,true); $("#sNext").style.visibility="visible"; }
+          else { m.className="maklum cuba"; m.textContent=L[s.l].cuba; setTimeout(()=>$("#sUlang").click(),900); }
+        }
+      }
+    });
+    $("#sNext").onclick=()=>{ i++; if(i<6) papar1(); else { rekod.u4=true; simpan(); isi.innerHTML=`<div class="kad" style="text-align:center"><div class="gambar">✅</div><h2>Unit 4 selesai!</h2><button class="btn utama" id="keNilai">Ke Penilaian ▶</button></div>`; $("#keNilai").onclick=()=>ke("nilai"); } };
+  };
+  papar1();
+}
+
+/* ================= PENILAIAN ================= */
+function mulaNilai(){
+  const buah = kocok(BUAH).slice(0,9);
+  const soalan = buah.map((b,i)=>({buah:b, l:BHS[i%3], jenis: i%2===0 ? "dengar" : "gambar"}));
+  const skor = {bm:0,bi:0,es:0}; let i = 0; const isi = $("#nilaiIsi");
+  isi.innerHTML = `<div class="arahan"><span>Jawab 9 soalan. Satu cubaan sahaja untuk setiap soalan. Buat sendiri ya!</span><button class="btn ikon-btn" data-dengar-arahan="Jawab sembilan soalan. Buat sendiri ya.">🔊</button></div>
+    <div class="baris-btn" style="justify-content:center"><button class="btn utama" id="nMula">Mula Penilaian</button></div>`;
+  $("#nMula").onclick = ()=>papar1();
+  const papar1 = ()=>{
+    isi.innerHTML = `<div class="bar"><i style="width:${i/9*100}%"></i></div><div id="nSoalan"></div>
+      <div class="baris-btn"><span class="kecil">Soalan ${i+1}/9</span><button class="btn utama" id="nNext" style="visibility:hidden">Seterusnya ▶</button></div>`;
+    soalanPilih($("#nSoalan"), soalan[i], {cubaanMaks:1, selesai:(betul)=>{ if(betul) skor[soalan[i].l]++; $("#nNext").style.visibility="visible"; }});
+    $("#nNext").onclick = ()=>{ i++; if(i<9) papar1(); else keputusan(skor); };
+  };
+}
+function keputusan(skor){
+  rekod.nilai = skor; simpan();
+  const tahap = n => n===3 ? ["🟢 Sudah menguasai","Teruskan ke pek kata seterusnya"] : n===2 ? ["🟡 Hampir menguasai","Ulang Unit 1 bahasa ini sekali"] : ["🟠 Perlu latihan lagi","Ulang Unit 1 dan 3 bersama guru"];
+  $("#nilaiIsi").innerHTML = `
+    <div class="kad"><h2 style="text-align:center">Keputusan Penilaian</h2>
+    <table><tr><th>Bahasa</th><th>Betul</th><th>Tahap</th><th>Cadangan</th></tr>
+    ${BHS.map(l=>{const t=tahap(skor[l]);return `<tr><td>${L[l].bendera} ${L[l].penuh}</td><td>${skor[l]}/3</td><td>${t[0]}</td><td>${t[1]}</td></tr>`;}).join("")}
+    </table>
+    <h3>Senarai semak: Saya boleh…</h3>
+    <div class="semak">
+      <label><input type="checkbox"> menyebut nama buah dalam Bahasa Melayu 🇲🇾</label>
+      <label><input type="checkbox"> menyebut nama buah dalam English 🇬🇧</label>
+      <label><input type="checkbox"> menyebut nama buah dalam Español 🇪🇸</label>
+      <label><input type="checkbox"> membina ayat "Ini …" / "It is …" / "Es …"</label>
+    </div>
+    <p class="kecil">Guru atau ibu bapa: tandakan bersama murid. Keputusan ini disimpan pada peranti ini dan dipaparkan di Menu.</p>
+    <div class="baris-btn"><button class="btn" id="nUlang">↺ Ulang penilaian</button><button class="btn utama" id="nMenu">🏠 Menu</button></div></div>`;
+  $("#nUlang").onclick = ()=>mulaNilai();
+  $("#nMenu").onclick = ()=>ke("menu");
+}
+
+binaMenu();
+
+/* ================= PWA ================= */
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener("load", ()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+let promptPasang = null;
+window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); promptPasang = e; $("#btnPasang").classList.remove("sembunyi"); });
+$("#btnPasang").onclick = async ()=>{ if(!promptPasang) return; promptPasang.prompt(); await promptPasang.userChoice; promptPasang = null; $("#btnPasang").classList.add("sembunyi"); };
+window.addEventListener("appinstalled", ()=>{ $("#btnPasang").classList.add("sembunyi"); toast("✔ Aplikasi dipasang."); });
+</script>
+</body>
+</html>
